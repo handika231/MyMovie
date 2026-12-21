@@ -12,8 +12,6 @@ layar detail, dan membaca review pengguna.
 4. [System design](#4-system-design)
 5. [Testing & kualitas](#5-testing--kualitas)
 6. [Keputusan desain (ADR)](#6-keputusan-desain-adr)
-7. [Batasan & pengembangan lanjutan](#7-batasan--pengembangan-lanjutan)
-8. [Verifikasi](#8-verifikasi)
 
 ---
 
@@ -502,45 +500,6 @@ Pengecualian Kover yang diizinkan hanya: `BuildConfig`, `ComposableSingletons`, 
 - *Keputusan:* `ErrorMapper.call {}` di repository dan PagingSource; UI hanya mengenal `AppError`.
 - *Konsekuensi:* satu tempat untuk aturan error; menambah jenis error berarti memperbarui mapper,
   `toStatePageContent()`, dan string.
-
----
-
-## 7. Batasan & pengembangan lanjutan
-
-Sengaja di luar scope: pencarian, favorit, login, offline cache atau Room, multi-module, bahasa
-tambahan, layout khusus tablet, analytics, shrinking/obfuscation R8.
-
-Risiko dan pekerjaan terbuka:
-
-- API key bisa diekstrak dari APK.
-- Pin sertifikat harus dicek ulang sebelum rilis; pergantian CA oleh TMDB memerlukan update aplikasi.
-- Logo TMDB diambil dari Wikimedia Commons (konversi SVG resmi "blue_square_2"); sebaiknya
-  dikonfirmasi dengan file resmi TMDB sebelum rilis.
-- Signing config release belum ada.
-- detekt 1.23.8 memakai API Gradle yang deprecated dan tidak akan jalan di Gradle 10.
-- Tombol "Open in YouTube" belum terverifikasi di perangkat.
-
----
-
-## 8. Verifikasi
-
-File yang dibaca untuk dokumen ini:
-
-- `AGENTS.md`, `gradle/libs.versions.toml`, `app/build.gradle.kts`, `gradle/gradle-daemon-jvm.properties`,
-  `gradle/wrapper/gradle-wrapper.properties`
-- `MovieApplication.kt`, `MainActivity.kt`, `di/*.kt`
-- `core/network/TmdbHttp.kt`, `Interceptors.kt`, `ConnectivityChecker.kt`, `core/error/ErrorMapper.kt`,
-  `core/error/AppError.kt`, `core/ui/StatePageContent.kt`
-- `navigation/AppRoute.kt`, `navigation/AppNavDisplay.kt`
-- `data/remote/TmdbApi.kt`, `data/paging/TmdbPagingSource.kt`, `data/paging/MoviePagingSource.kt`,
-  `data/repository/MovieRepositoryImpl.kt`
-- `domain/model/*.kt`, `domain/repository/MovieRepository.kt`, `domain/usecase/SelectTrailerUseCase.kt`
-- `presentation/genres/GenresViewModel.kt`, `presentation/detail/MovieDetailViewModel.kt`,
-  `presentation/detail/TrailerSection.kt`, potongan `MoviesScreen.kt`, `ReviewsSection.kt`,
-  `MovieDetailScreen.kt`
-- Daftar file test di `app/src/test/java/com/app/mymovie/`
-
-Angka test, coverage, dan hasil lint berasal dari pengecekan terakhir proyek (99 test, 87,53%).
 
 Belum diverifikasi:
 
